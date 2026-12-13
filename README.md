@@ -164,6 +164,15 @@ Doc pages live in `src/features/docs/content/*.ts` as typed blocks (`h2`, `h3`, 
 
 The home page opens with `InteractiveStackHero` (`src/components/home/`): five layers (Design Tokens, UI Primitives, Layouts & Routes, Auth & RBAC, Multi-Stack Output) that auto-advance every 4.2s with a pause button, and a 3D stack you can click. The 3D stack (`StackCanvas3D.tsx`) uses Three.js with an orthographic isometric camera, extruded rounded slabs, edge lines, `THREE.Points` dot grids, raycast hover and click, a small pointer tilt and GSAP lift and glow tweens. Its colors come from the `--stack-accent` and `--border-strong` tokens and update when the theme changes. It is loaded as a separate chunk only after the browser shows it supports WebGL; the server render, tests, and browsers without WebGL get the SVG version (`IsometricStack.tsx`), which has the same interactions. Callout numbers are read from the registry and presets. With reduced motion, autoplay, bobbing and tilt are off.
 
+## Deploy
+
+Kitsy is a static Vite SPA and ships with ready-to-use configs for the main hosting providers:
+
+- **Vercel**: Import the repo in Vercel and deploy directly. `vercel.json` handles SPA rewrites (`/(.*) -> /index.html`) and immutable asset caching.
+- **Netlify / Cloudflare Pages**: Build command `npm run build`, publish directory `dist`. `public/_redirects` handles SPA client-side routing (`/* /index.html 200`).
+- **GitHub Pages**: Go to **Settings -> Pages -> Source** and select **GitHub Actions**. `.github/workflows/deploy-pages.yml` automatically builds with `VITE_BASE_PATH=/<repo>/`, adds a `404.html` SPA fallback, and publishes on every push to `main`.
+- **CI**: `.github/workflows/ci.yml` runs typecheck, tests, and production build on every push and pull request to `main`.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, how to add modules, stacks and doc pages, and the pull request checklist.
