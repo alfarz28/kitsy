@@ -2,8 +2,8 @@
 export const SITE_CONFIG = {
   name: 'Kitsy',
   /** owner/name on GitHub, used for the live star count. */
-  githubRepo: 'alfarz28/Kitsy',
-  githubUrl: 'https://github.com/alfarz28/Kitsy',
+  githubRepo: 'alfarz28/kitsy',
+  githubUrl: 'https://github.com/alfarz28/kitsy',
   /** Support / donation page URL (Ko-fi). */
   buyMeACoffeeUrl: 'https://ko-fi.com/alfarz28',
   /**

@@ -3,7 +3,7 @@ import { SITE_CONFIG } from '@/config/site';
 import { cn } from '@/lib/cn';
 
 const CACHE_KEY = `kitsy:gh-stars:${SITE_CONFIG.githubRepo}`;
-const TTL_MS = 60 * 60 * 1000;
+const TTL_MS = 5 * 60 * 1000;
 
 export function formatStars(n: number): string {
   if (n < 1000) return String(n);
@@ -63,7 +63,7 @@ export function GitHubStarButton({ className }: { className?: string }) {
     return () => controller.abort();
   }, []);
 
-  const showCount = stars !== null && stars > 0;
+  const showCount = stars !== null;
   const label = showCount ? `Star Kitsy on GitHub, ${stars.toLocaleString('en-US')} stars` : 'Star Kitsy on GitHub';
   return (
     <a
