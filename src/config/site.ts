@@ -4,8 +4,8 @@ export const SITE_CONFIG = {
   /** owner/name on GitHub, used for the live star count. */
   githubRepo: 'alfarz28/Kitsy',
   githubUrl: 'https://github.com/alfarz28/Kitsy',
-  /** The Buy Me a Coffee handle can be changed here at any time. */
-  buyMeACoffeeUrl: 'https://buymeacoffee.com/alfarz28',
+  /** Support / donation page URL (Ko-fi). */
+  buyMeACoffeeUrl: 'https://ko-fi.com/alfarz28',
   /**
    * Star count shown when the GitHub API cannot be reached. Leave it null so the button reads
    * "Star" instead of an invented number; only the real count from GitHub is ever displayed.

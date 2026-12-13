@@ -137,7 +137,7 @@ export const SITE_CONFIG = {
   name: 'Kitsy',
   githubRepo: 'alfarz28/Kitsy',                    // owner/name, used for the API call
   githubUrl: 'https://github.com/alfarz28/Kitsy',
-  buyMeACoffeeUrl: 'https://buymeacoffee.com/alfarz28', // change the handle any time
+  buyMeACoffeeUrl: 'https://ko-fi.com/alfarz28', // change the support link any time
   fallbackStars: null as number | null,
 };
 ```
