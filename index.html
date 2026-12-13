@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Kitsy: open-source, copy-paste UI primitives, page shells, charts, Google OAuth and RBAC modules for React, Next.js, Vue, Angular, vanilla JS/TS, Express, NestJS and Prisma." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Kitsy · Copy-paste UI, docs and auth modules for every stack</title>
+    <meta property="og:title" content="Kitsy" />
+    <meta property="og:description" content="Open-source, copy-paste UI, layout, chart, auth and RBAC modules for React, Next.js, Vue, Angular, plain JS/TS, Express, NestJS and Prisma." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://github.com/alfarz28/Kitsy" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('kitsy:theme');
+          var pref = stored === 'light' || stored === 'dark' ? stored : 'system';
+          var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', dark);
+          root.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

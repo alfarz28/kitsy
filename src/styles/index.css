@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@source not "../registry/snippets";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-fg);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+  --color-code-bg: var(--code-bg);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-solid: var(--danger-solid);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Light tokens. Also re-declared on .preview-light so a preview stage can be light inside a dark app. */
+:root,
+.preview-light {
+  --bg: #ffffff;
+  --fg: #09090b;
+  --surface: #ffffff;
+  --surface-subtle: #fafafa;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --muted: #f4f4f5;
+  --muted-fg: #52525b;
+  --primary: #09090b;
+  --primary-fg: #fafafa;
+  --accent: #2563eb;
+  --accent-fg: #ffffff;
+  --code-bg: #fafafa;
+  --ring: #18181b;
+  --success: #047857;
+  --success-bg: #ecfdf5;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-solid: #dc2626;
+  --info: #1d4ed8;
+  --info-bg: #eff6ff;
+  --tok-comment: #71717a;
+  --tok-keyword: #9333ea;
+  --tok-string: #047857;
+  --tok-function: #1d4ed8;
+  --tok-number: #b45309;
+  --tok-tag: #be123c;
+  --tok-attr: #b45309;
+  --tok-punct: #71717a;
+  --tok-type: #0f766e;
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #d97706;
+  --chart-4: #db2777;
+  --chart-5: #7c3aed;
+  --stack-accent: #0284c7;
+  --stack-glow: rgba(2, 132, 199, 0.35);
+  color-scheme: light;
+}
+
+.dark,
+.preview-dark {
+  --bg: #09090b;
+  --fg: #fafafa;
+  --surface: #111113;
+  --surface-subtle: #141417;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --muted: #18181b;
+  --muted-fg: #a1a1aa;
+  --primary: #fafafa;
+  --primary-fg: #09090b;
+  --accent: #3b82f6;
+  --accent-fg: #ffffff;
+  --code-bg: #0d0d10;
+  --ring: #d4d4d8;
+  --success: #34d399;
+  --success-bg: #052e22;
+  --warning: #fbbf24;
+  --warning-bg: #2d1f04;
+  --danger: #f87171;
+  --danger-bg: #2f0d0d;
+  --danger-solid: #dc2626;
+  --info: #60a5fa;
+  --info-bg: #0b1a33;
+  --tok-comment: #8b8b94;
+  --tok-keyword: #c4a7ff;
+  --tok-string: #86efac;
+  --tok-function: #93c5fd;
+  --tok-number: #fcd34d;
+  --tok-tag: #fda4af;
+  --tok-attr: #fcd34d;
+  --tok-punct: #a1a1aa;
+  --tok-type: #5eead4;
+  --chart-1: #60a5fa;
+  --chart-2: #2dd4bf;
+  --chart-3: #fbbf24;
+  --chart-4: #f472b6;
+  --chart-5: #a78bfa;
+  --stack-accent: #38bdf8;
+  --stack-glow: rgba(56, 189, 248, 0.45);
+  color-scheme: dark;
+}
+
+.preview-light,
+.preview-dark {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="switch"],
+  [role="option"],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  input[type="color"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring);
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  .hairline-fade {
+    mask-image: linear-gradient(to right, black 85%, transparent);
+  }
+}
+
+@keyframes bf-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bf-pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes bf-slide-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes bf-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: bf-fade-in 140ms ease-out; }
+.animate-pop-in { animation: bf-pop-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.animate-slide-in { animation: bf-slide-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.animate-toast-in { animation: bf-toast-in 180ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
