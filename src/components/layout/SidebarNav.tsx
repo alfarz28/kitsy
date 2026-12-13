@@ -14,14 +14,14 @@ interface SidebarNavProps {
 
 export function SidebarNav({ activeSlug, activeCategory, stackFilter, onNavigate }: SidebarNavProps) {
   return (
-    <nav aria-label="Module categories" className="grid gap-5 py-1">
+    <nav aria-label="Module categories" className="flex min-w-0 flex-col gap-5 py-1">
       {CATEGORIES.map((cat) => {
         const modules = modulesInCategory(cat.id);
         const matching = stackFilter ? modules.filter((m) => moduleStacks(m).includes(stackFilter)).length : modules.length;
         const params = new URLSearchParams({ category: cat.id });
         if (stackFilter) params.set('stack', stackFilter);
         return (
-          <div key={cat.id}>
+          <div key={cat.id} className="min-w-0">
             <NavLink
               to={`/modules?${params}`}
               onClick={onNavigate}
@@ -36,12 +36,12 @@ export function SidebarNav({ activeSlug, activeCategory, stackFilter, onNavigate
                 {stackFilter ? `${matching}/${modules.length}` : modules.length}
               </span>
             </NavLink>
-            <ul className="ml-[15px] grid border-l border-border">
+            <ul className="ml-[15px] flex min-w-0 flex-col border-l border-border">
               {modules.map((m) => {
                 const dimmed = stackFilter ? !moduleStacks(m).includes(stackFilter) : false;
                 const active = m.slug === activeSlug;
                 return (
-                  <li key={m.slug}>
+                  <li key={m.slug} className="min-w-0">
                     <NavLink
                       to={`/modules/${m.slug}`}
                       onClick={onNavigate}

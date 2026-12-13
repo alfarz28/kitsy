@@ -18,8 +18,8 @@ export function StackSelector({ className, compact }: { className?: string; comp
   const { preferredStack, setPreferredStack } = useStackPreference();
   const id = useId();
   return (
-    <div className={cn('flex items-center gap-2', className)}>
-      <label htmlFor={id} className={cn('text-xs text-muted-foreground', compact && 'sr-only')}>
+    <div className={cn('flex min-w-0 items-center gap-2', className)}>
+      <label htmlFor={id} className={cn('shrink-0 text-xs text-muted-foreground', compact && 'sr-only')}>
         Default stack
       </label>
       <Select
@@ -27,7 +27,7 @@ export function StackSelector({ className, compact }: { className?: string; comp
         value={preferredStack}
         onChange={(v) => isStackId(v) && setPreferredStack(v)}
         options={OPTIONS}
-        className={compact ? 'w-[136px]' : 'w-full'}
+        className={compact ? 'w-[136px]' : 'min-w-0 flex-1'}
         menuMinWidth={180}
         title="Default stack for code tabs"
       />

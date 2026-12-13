@@ -26,7 +26,7 @@ export function DocsLayout({ activeDoc, activeModule, toc, aside, wide = false, 
     <div className="mx-auto flex max-w-[1440px] gap-8 px-4 sm:px-6 xl:gap-10">
       <aside
         data-lenis-prevent
-        className="scrollbar-thin sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-[240px] shrink-0 overflow-y-auto overscroll-contain py-8 pr-1 lg:block"
+        className="scrollbar-thin sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-[240px] shrink-0 overflow-x-hidden overflow-y-auto overscroll-contain py-8 pr-2 lg:block"
       >
         <DocsSidebar activeDoc={activeDoc} activeModule={activeModule} />
       </aside>
@@ -46,7 +46,7 @@ export function DocsLayout({ activeDoc, activeModule, toc, aside, wide = false, 
       </div>
 
       <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-[220px] shrink-0 py-10 xl:block">
-        <div data-lenis-prevent className="scrollbar-thin grid max-h-full gap-6 overflow-y-auto overscroll-contain pb-6">
+        <div data-lenis-prevent className="scrollbar-thin flex max-h-full min-w-0 flex-col gap-6 overflow-x-hidden overflow-y-auto overscroll-contain pb-6">
           <OnThisPage items={toc} />
           {aside}
           <SupportCard />
