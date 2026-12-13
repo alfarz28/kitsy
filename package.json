@@ -1,7 +1,7 @@
 {
   "name": "kitsy",
   "private": true,
-  "version": "1.0.1",
+  "version": "0.1.2",
   "description": "Open-source, copy-paste UI, layout, chart, auth and RBAC modules with live previews for every modern stack.",
   "license": "MIT",
   "author": "alfarz28",
