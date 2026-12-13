@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Charts</title>
+    <link rel="stylesheet" href="charts.css" />
+  </head>
+  <body>
+    <main class="charts">
+      <!-- A real <table>: screen readers get the numbers, CSS draws the bars from --value. -->
+      <figure class="chart">
+        <figcaption class="chart__title">Sign-ups this week</figcaption>
+        <table class="bar-chart" style="--max: 250">
+          <caption class="visually-hidden">Sign-ups per day</caption>
+          <thead class="visually-hidden">
+            <tr><th scope="col">Day</th><th scope="col">Sign-ups</th></tr>
+          </thead>
+          <tbody>
+            <tr style="--value: 160"><th scope="row">Mon</th><td><span>160</span></td></tr>
+            <tr style="--value: 190"><th scope="row">Tue</th><td><span>190</span></td></tr>
+            <tr style="--value: 172"><th scope="row">Wed</th><td><span>172</span></td></tr>
+            <tr style="--value: 230"><th scope="row">Thu</th><td><span>230</span></td></tr>
+            <tr style="--value: 244"><th scope="row">Fri</th><td><span>244</span></td></tr>
+            <tr style="--value: 120"><th scope="row">Sat</th><td><span>120</span></td></tr>
+            <tr style="--value: 98"><th scope="row">Sun</th><td><span>98</span></td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <!-- Donut: one conic-gradient; stops are cumulative percentages. -->
+      <figure class="chart">
+        <figcaption class="chart__title">Visitors by channel</figcaption>
+        <div class="donut" style="--a: 38%; --b: 62%; --c: 79%; --d: 92%" role="img" aria-label="Organic 38%, Direct 24%, Referral 17%, Social 13%, Email 8%">
+          <span class="donut__label"><strong>100%</strong> visitors</span>
+        </div>
+        <ul class="legend">
+          <li style="--color: var(--chart-1)">Organic 38%</li>
+          <li style="--color: var(--chart-2)">Direct 24%</li>
+          <li style="--color: var(--chart-3)">Referral 17%</li>
+          <li style="--color: var(--chart-4)">Social 13%</li>
+          <li style="--color: var(--chart-5)">Email 8%</li>
+        </ul>
+      </figure>
+    </main>
+  </body>
+</html>

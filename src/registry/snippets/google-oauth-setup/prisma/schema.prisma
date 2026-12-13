@@ -1,0 +1,28 @@
+// Users can sign in with several providers; each provider account links to one user.
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  emailVerified DateTime?
+  name          String?
+  image         String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  accounts      OAuthAccount[]
+}
+
+model OAuthAccount {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// "google"
+  provider          String
+  /// Google's `sub` claim: stable for the account, unlike the email address.
+  providerAccountId String
+  /// Only store refresh tokens if you call Google APIs later; encrypt them at rest.
+  refreshToken      String?
+  scope             String?
+  createdAt         DateTime @default(now())
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}

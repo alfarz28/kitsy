@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String       @id @default(cuid())
+  email       String       @unique
+  name        String?
+  memberships Membership[]
+  createdAt   DateTime     @default(now())
+}
+
+/// A tenant. Every authorization question is asked inside one workspace.
+model Workspace {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  name        String
+  memberships Membership[]
+  roles       Role[]
+  createdAt   DateTime     @default(now())
+}
+
+/// One row per (user, workspace): the same person can be owner in one tenant and viewer in another.
+model Membership {
+  id          String    @id @default(cuid())
+  userId      String
+  workspaceId String
+  roleId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  role        Role      @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  createdAt   DateTime  @default(now())
+
+  @@unique([userId, workspaceId])
+  @@index([workspaceId])
+}
+
+/// workspaceId = null marks a built-in role shared by every tenant.
+/// Custom roles belong to one workspace and may inherit from a built-in one.
+model Role {
+  id          String           @id @default(cuid())
+  key         String
+  name        String
+  workspaceId String?
+  workspace   Workspace?       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  parentId    String?
+  parent      Role?            @relation("RoleInheritance", fields: [parentId], references: [id], onDelete: SetNull)
+  children    Role[]           @relation("RoleInheritance")
+  permissions RolePermission[]
+  memberships Membership[]
+
+  @@unique([workspaceId, key])
+  @@index([parentId])
+}
+
+model Permission {
+  id       String           @id @default(cuid())
+  resource String
+  action   String
+  roles    RolePermission[]
+
+  @@unique([resource, action])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}

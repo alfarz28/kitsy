@@ -1,0 +1,34 @@
+<section class="pricing" aria-labelledby="pricing-heading" data-pricing data-billing="annual">
+  <h2 id="pricing-heading">Pricing</h2>
+  <div role="radiogroup" aria-label="Billing period" class="toggle">
+    <button type="button" role="radio" aria-checked="false" data-billing-option="monthly">Monthly</button>
+    <button type="button" role="radio" aria-checked="true" data-billing-option="annual">Annual (save 17%)</button>
+  </div>
+  <div class="grid">
+    <article class="plan">
+      <h3>Starter</h3>
+      <p class="muted">For individuals trying things out.</p>
+      <p class="price"><span class="amount">Free</span></p>
+      <ul><li>1 workspace</li><li>3 roles</li><li>Community support</li></ul>
+      <a href="/signup" class="cta">Create free account</a>
+    </article>
+    <article class="plan featured">
+      <header><h3>Team</h3><span class="tag">Recommended</span></header>
+      <p class="muted">For teams that share access.</p>
+      <p class="price">
+        <span class="amount" data-price-monthly="$12" data-price-annual="$10">$10</span>
+        <span class="muted">/ seat / month</span>
+      </p>
+      <p class="note" data-annual-only>Billed annually</p>
+      <ul><li>Unlimited workspaces</li><li>Custom roles and inheritance</li><li>Audit log (90 days)</li></ul>
+      <a href="/signup?plan=team" class="cta">Start 14-day trial</a>
+    </article>
+    <article class="plan">
+      <h3>Enterprise</h3>
+      <p class="muted">For security reviews and procurement.</p>
+      <p class="price"><span class="amount">Custom</span></p>
+      <ul><li>SAML SSO and SCIM</li><li>Audit log export</li><li>Custom contract</li></ul>
+      <a href="mailto:sales@example.com" class="cta">Talk to sales</a>
+    </article>
+  </div>
+</section>

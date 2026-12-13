@@ -1,0 +1,22 @@
+.auth { --fg: #09090b; --muted: #52525b; --border: #e4e4e7; --panel: #fafafa; --primary: #18181b; --primary-fg: #fff; display: grid; min-height: 100dvh; color: var(--fg); }
+@media (prefers-color-scheme: dark) {
+  .auth { --fg: #fafafa; --muted: #a1a1aa; --border: #27272a; --panel: #111113; --primary: #fafafa; --primary-fg: #09090b; }
+}
+.form-col { display: flex; flex-direction: column; padding: 2rem 1.5rem; }
+.brand { font-size: 0.875rem; font-weight: 600; color: inherit; text-decoration: none; }
+.form-area { display: flex; flex: 1; flex-direction: column; justify-content: center; width: 100%; max-width: 24rem; margin: 0 auto; padding: 2.5rem 0; }
+.form-area h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+.muted { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.875rem; }
+.form { display: grid; gap: 0.5rem; margin-top: 1.5rem; }
+.form label { font-size: 0.875rem; font-weight: 500; margin-top: 0.5rem; }
+.form input { height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--border); border-radius: 0.375rem; background: transparent; color: inherit; font: inherit; }
+.form button { height: 2.75rem; margin-top: 1rem; border: 0; border-radius: 0.375rem; background: var(--primary); color: var(--primary-fg); font-weight: 500; cursor: pointer; }
+.auth :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.legal { font-size: 0.75rem; color: var(--muted); }
+.legal a { color: inherit; }
+.panel { display: none; flex-direction: column; justify-content: flex-end; padding: 2.5rem; border-left: 1px solid var(--border); background: var(--panel); }
+.panel h2 { max-width: 28rem; margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+@media (min-width: 1024px) {
+  .auth { grid-template-columns: 1fr 1fr; }
+  .panel { display: flex; }
+}

@@ -1,0 +1,27 @@
+<div class="settings">
+  <nav aria-label="Settings" class="side">
+    <a href="/settings/profile" aria-current="page">Profile</a>
+    <a href="/settings/security">Security</a>
+    <a href="/settings/danger-zone" class="danger">Danger zone</a>
+  </nav>
+  <main id="main">
+    <form action="/settings/profile" method="post" class="panel">
+      <h1>Profile</h1>
+      <label for="name">Display name</label>
+      <input id="name" name="name" value="Jordan Lee" />
+      <label for="email">Email</label>
+      <input id="email" value="jordan@example.com" readonly aria-describedby="email-hint" />
+      <p id="email-hint" class="hint">Contact support to change your sign-in email.</p>
+      <button type="submit" class="btn-primary">Save changes</button>
+    </form>
+
+    <!-- /settings/danger-zone -->
+    <form action="/settings/delete-account" method="post" class="panel danger-panel" aria-labelledby="danger-heading">
+      <h2 id="danger-heading">Delete account</h2>
+      <p class="hint">This permanently deletes your account and removes you from every workspace.</p>
+      <label for="confirm">Type <code>jordan@example.com</code> to confirm</label>
+      <input id="confirm" name="confirm" autocomplete="off" required pattern="jordan@example\.com" />
+      <button type="submit" class="btn-destructive">Delete my account</button>
+    </form>
+  </main>
+</div>

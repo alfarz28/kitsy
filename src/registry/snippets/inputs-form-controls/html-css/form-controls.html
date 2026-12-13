@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="form-controls.css" />
+
+<form class="form" novalidate>
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" class="control" autocomplete="email" aria-describedby="email-hint" required />
+    <p id="email-hint" class="field__hint">We will send a confirmation link.</p>
+  </div>
+
+  <div class="field">
+    <label for="password">Password</label>
+    <div class="password">
+      <input id="password" name="password" type="password" class="control" autocomplete="new-password" minlength="8" required aria-describedby="password-error" aria-invalid="true" />
+      <button type="button" class="password__toggle" aria-controls="password" aria-pressed="false">Show</button>
+    </div>
+    <p id="password-error" class="field__error">Use at least 8 characters.</p>
+  </div>
+
+  <div class="field">
+    <label for="role">Role</label>
+    <select id="role" name="role" class="control">
+      <option>Developer</option>
+      <option>Designer</option>
+      <option>Manager</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="bio">Bio</label>
+    <textarea id="bio" name="bio" class="control control--textarea" rows="3"></textarea>
+  </div>
+
+  <label class="check"><input type="checkbox" name="terms" required /> I accept the terms</label>
+
+  <button type="button" role="switch" aria-checked="true" class="switch" data-switch>
+    <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+    Product updates
+  </button>
+</form>

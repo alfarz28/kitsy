@@ -1,0 +1,41 @@
+/*
+ * Five-step elevation scale.
+ * Light mode relies on soft ink shadows; dark mode shadows barely register on near-black,
+ * so each step adds a 1px light ring to keep edges readable.
+ */
+:root {
+  --shadow-ring: 0 0 0 1px rgb(9 9 11 / 0.06);
+  --shadow-xs: 0 1px 2px 0 rgb(9 9 11 / 0.05);
+  --shadow-sm: var(--shadow-ring), 0 1px 3px 0 rgb(9 9 11 / 0.08);
+  --shadow-md: var(--shadow-ring), 0 2px 4px -1px rgb(9 9 11 / 0.06), 0 6px 16px -4px rgb(9 9 11 / 0.12);
+  --shadow-lg: var(--shadow-ring), 0 4px 8px -2px rgb(9 9 11 / 0.08), 0 16px 32px -8px rgb(9 9 11 / 0.18);
+  --shadow-xl: var(--shadow-ring), 0 8px 16px -4px rgb(9 9 11 / 0.1), 0 32px 64px -16px rgb(9 9 11 / 0.28);
+  --surface: #ffffff;
+  --surface-border: #e4e4e7;
+}
+
+.dark {
+  --shadow-ring: 0 0 0 1px rgb(255 255 255 / 0.08);
+  --shadow-xs: 0 0 0 1px rgb(255 255 255 / 0.05);
+  --shadow-sm: var(--shadow-ring), 0 1px 3px 0 rgb(0 0 0 / 0.5);
+  --shadow-md: var(--shadow-ring), 0 6px 16px -4px rgb(0 0 0 / 0.6);
+  --shadow-lg: var(--shadow-ring), 0 16px 32px -8px rgb(0 0 0 / 0.7);
+  --shadow-xl: 0 0 0 1px rgb(255 255 255 / 0.1), 0 32px 64px -16px rgb(0 0 0 / 0.8);
+  --surface: #111113;
+  --surface-border: #27272a;
+}
+
+.surface {
+  background: var(--surface);
+  border-radius: 8px;
+}
+.surface--bordered { border: 1px solid var(--surface-border); }
+
+.elevation-xs { box-shadow: var(--shadow-xs); }
+.elevation-sm { box-shadow: var(--shadow-sm); }
+.elevation-md { box-shadow: var(--shadow-md); }
+.elevation-lg { box-shadow: var(--shadow-lg); }
+.elevation-xl { box-shadow: var(--shadow-xl); }
+
+/* Usage: <div class="surface elevation-md">...</div>
+   xs: inputs, sm: cards, md: dropdowns, lg: popovers, xl: modals */

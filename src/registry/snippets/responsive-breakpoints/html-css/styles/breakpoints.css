@@ -1,0 +1,89 @@
+/*
+ * Screen breakdown (mobile-first)
+ * xs  < 640px   4 cols  16px gutter  fluid container
+ * sm  640px+    4 cols  16px gutter  600px
+ * md  768px+    8 cols  24px gutter  720px
+ * lg  1024px+  12 cols  24px gutter  960px
+ * xl  1280px+  12 cols  32px gutter  1200px
+ * 2xl 1536px+  12 cols  32px gutter  1400px
+ * Media queries cannot read custom properties, so the px values are repeated below.
+ */
+:root {
+  --container-max: 100%;
+  --gutter: 16px;
+  --grid-cols: 4;
+
+  --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-h2: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+}
+
+@media (min-width: 640px) {
+  :root { --container-max: 600px; }
+}
+@media (min-width: 768px) {
+  :root { --container-max: 720px; --gutter: 24px; --grid-cols: 8; }
+}
+@media (min-width: 1024px) {
+  :root { --container-max: 960px; --grid-cols: 12; }
+}
+@media (min-width: 1280px) {
+  :root { --container-max: 1200px; --gutter: 32px; }
+}
+@media (min-width: 1536px) {
+  :root { --container-max: 1400px; }
+}
+
+body { font-size: var(--text-body); }
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.col-full { grid-column: 1 / -1; }
+
+/* Span utilities that only switch on from a tier: .md\:col-4 spans 4 of 8, .lg\:col-8 spans 8 of 12. */
+@media (min-width: 768px) {
+  .md\:col-4 { grid-column: span 4 / span 4; }
+  .md\:col-8 { grid-column: span 8 / span 8; }
+}
+@media (min-width: 1024px) {
+  .lg\:col-4 { grid-column: span 4 / span 4; }
+  .lg\:col-6 { grid-column: span 6 / span 6; }
+  .lg\:col-8 { grid-column: span 8 / span 8; }
+}
+
+.hide-below-md { display: none; }
+@media (min-width: 768px) {
+  .hide-below-md { display: revert; }
+  .hide-from-md { display: none; }
+}
+
+/* Container queries: the card adapts to the space it is given, wherever it is placed. */
+.card-list { container-type: inline-size; container-name: cards; }
+
+@container cards (min-width: 480px) {
+  .card { display: grid; grid-template-columns: 160px 1fr; gap: 16px; }
+}
+
+/* Hover only where a fine pointer can hover; touch screens keep the base style. */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { box-shadow: 0 8px 24px rgb(0 0 0 / 0.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

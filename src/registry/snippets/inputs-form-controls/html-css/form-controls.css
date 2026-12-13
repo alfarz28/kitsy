@@ -1,0 +1,64 @@
+:root {
+  --control-bg: #ffffff;
+  --control-border: #e4e4e7;
+  --control-border-hover: #d4d4d8;
+  --control-text: #09090b;
+  --control-muted: #71717a;
+  --control-ring: #18181b;
+  --control-danger: #dc2626;
+  --switch-on: #18181b;
+  --switch-off: #e4e4e7;
+}
+.dark {
+  --control-bg: #09090b;
+  --control-border: #27272a;
+  --control-border-hover: #3f3f46;
+  --control-text: #fafafa;
+  --control-muted: #a1a1aa;
+  --control-ring: #d4d4d8;
+  --control-danger: #f87171;
+  --switch-on: #fafafa;
+  --switch-off: #27272a;
+}
+
+.form { display: grid; gap: 16px; max-width: 400px; font: 14px/1.5 Inter, ui-sans-serif, system-ui, sans-serif; color: var(--control-text); }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 500; }
+.field__hint { margin: 0; font-size: 12px; color: var(--control-muted); }
+.field__error { margin: 0; font-size: 12px; color: var(--control-danger); }
+
+.control {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--control-bg);
+  color: inherit;
+  font: inherit;
+}
+.control:hover:not(:disabled) { border-color: var(--control-border-hover); }
+.control:focus-visible { outline: 2px solid var(--control-ring); outline-offset: 1px; }
+.control[aria-invalid="true"] { border-color: var(--control-danger); }
+.control:disabled { opacity: 0.5; cursor: not-allowed; }
+.control--textarea { height: auto; min-height: 88px; padding: 8px 12px; resize: vertical; }
+
+.password { position: relative; }
+.password .control { padding-right: 64px; }
+.password__toggle {
+  position: absolute; inset: 0 0 0 auto; padding: 0 12px;
+  border: 0; background: none; color: var(--control-muted); font: 500 12px/1 inherit; cursor: pointer;
+}
+.password__toggle:hover { color: var(--control-text); }
+
+.check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--switch-on); }
+
+.switch { display: inline-flex; align-items: center; gap: 12px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+.switch__track { position: relative; width: 36px; height: 20px; border-radius: 999px; background: var(--switch-off); transition: background 150ms; }
+.switch__thumb { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 150ms; }
+.switch[aria-checked="true"] .switch__track { background: var(--switch-on); }
+.switch[aria-checked="true"] .switch__thumb { transform: translateX(16px); }
+.dark .switch__thumb { background: #09090b; }
+.switch:focus-visible { outline: none; }
+.switch:focus-visible .switch__track { outline: 2px solid var(--control-ring); outline-offset: 2px; }

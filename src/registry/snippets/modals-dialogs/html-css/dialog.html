@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="dialog.css" />
+
+<button type="button" class="dlg-btn dlg-btn--danger" data-dialog-open="delete-dialog">Delete project</button>
+
+<dialog id="delete-dialog" class="dlg" aria-labelledby="delete-title" aria-describedby="delete-desc">
+  <form method="dialog">
+    <div class="dlg__body">
+      <h2 id="delete-title" class="dlg__title">Delete this project?</h2>
+      <p id="delete-desc" class="dlg__desc">Deployments, domains and environment variables are removed permanently.</p>
+    </div>
+    <div class="dlg__footer">
+      <!-- method="dialog" closes the dialog and sets dialog.returnValue to the button value -->
+      <button value="cancel" class="dlg-btn" autofocus>Cancel</button>
+      <button value="confirm" class="dlg-btn dlg-btn--danger">Delete project</button>
+    </div>
+  </form>
+</dialog>

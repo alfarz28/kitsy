@@ -1,0 +1,25 @@
+<div class="shell" data-shell>
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <label class="workspace">
+      <span class="sr-only">Workspace</span>
+      <select name="workspace">
+        <option value="acme">Acme Inc</option>
+        <option value="personal">Personal</option>
+      </select>
+    </label>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page"><span class="icon" aria-hidden="true">⌂</span><span class="label">Overview</span></a>
+      <a href="/projects"><span class="icon" aria-hidden="true">▤</span><span class="label">Projects</span></a>
+      <a href="/members"><span class="icon" aria-hidden="true">☺</span><span class="label">Members</span></a>
+      <a href="/settings"><span class="icon" aria-hidden="true">⚙</span><span class="label">Settings</span></a>
+    </nav>
+  </aside>
+  <button type="button" class="scrim" aria-label="Close navigation" data-shell-close hidden></button>
+  <div class="content">
+    <header class="topbar">
+      <button type="button" class="mobile-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" data-shell-open>☰</button>
+      <button type="button" class="collapse-toggle" aria-label="Collapse sidebar" aria-pressed="false" data-shell-collapse>«</button>
+    </header>
+    <main id="main">Page content</main>
+  </div>
+</div>

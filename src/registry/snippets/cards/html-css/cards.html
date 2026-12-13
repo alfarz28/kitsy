@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="cards.css" />
+
+<article class="card">
+  <header class="card__header">
+    <div>
+      <h3 class="card__title">Production domain</h3>
+      <p class="card__description">Served by the latest deploy.</p>
+    </div>
+  </header>
+  <div class="card__body"><code>app.example.com</code></div>
+  <footer class="card__footer"><a href="/settings/domains">Manage domains</a></footer>
+</article>
+
+<article class="card card--metric">
+  <p class="metric__label">Active subscriptions</p>
+  <p class="metric__value">1,284</p>
+  <p class="metric__meta">
+    <span class="delta delta--up"><span aria-hidden="true">▲</span><span class="sr-only">Up</span> 8.2%</span>
+    vs last month
+  </p>
+</article>
+
+<fieldset class="choice-group">
+  <legend>Plan</legend>
+  <label class="card card--choice"><input type="radio" name="plan" value="hobby" checked /> <span><strong>Hobby</strong><br />For side projects.</span></label>
+  <label class="card card--choice"><input type="radio" name="plan" value="team" /> <span><strong>Team</strong><br />Shared workspaces and roles.</span></label>
+</fieldset>

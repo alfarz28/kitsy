@@ -1,0 +1,59 @@
+:root {
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #d97706;
+  --chart-4: #db2777;
+  --chart-5: #7c3aed;
+  --chart-surface: #ffffff;
+  --chart-border: #e4e4e7;
+  --chart-muted: #52525b;
+  --chart-fg: #09090b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chart-1: #60a5fa;
+    --chart-2: #2dd4bf;
+    --chart-3: #fbbf24;
+    --chart-4: #f472b6;
+    --chart-5: #a78bfa;
+    --chart-surface: #09090b;
+    --chart-border: #27272a;
+    --chart-muted: #a1a1aa;
+    --chart-fg: #fafafa;
+  }
+}
+
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--chart-surface); color: var(--chart-fg); }
+.charts { display: grid; gap: 16px; max-width: 960px; margin: 0 auto; padding: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.chart { margin: 0; padding: 16px; border: 1px solid var(--chart-border); border-radius: 12px; }
+.chart__title { margin-bottom: 16px; font-size: 14px; font-weight: 600; }
+
+/* Bars */
+.bar-chart { display: block; width: 100%; border-collapse: collapse; }
+.bar-chart tbody { display: flex; align-items: flex-end; gap: 8px; height: 200px; }
+.bar-chart tr { display: flex; flex: 1; flex-direction: column-reverse; align-items: stretch; height: 100%; }
+.bar-chart th { padding-top: 6px; font-size: 11px; font-weight: 400; color: var(--chart-muted); }
+.bar-chart td { flex: 1; display: flex; align-items: flex-end; padding: 0; }
+.bar-chart td span {
+  display: block; width: 100%; height: calc(var(--value) / var(--max) * 100%);
+  border-radius: 4px 4px 0 0; background: var(--chart-1);
+  font-size: 0; /* value stays in the DOM for assistive tech */
+}
+.bar-chart tr:hover td span { background: var(--chart-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar-chart td span { transition: height 300ms ease, background-color 150ms; }
+}
+
+/* Donut */
+.donut {
+  position: relative; width: 180px; aspect-ratio: 1; margin: 0 auto; border-radius: 50%;
+  background: conic-gradient(var(--chart-1) 0 var(--a), var(--chart-2) 0 var(--b), var(--chart-3) 0 var(--c), var(--chart-4) 0 var(--d), var(--chart-5) 0);
+  mask: radial-gradient(farthest-side, transparent 62%, #000 63%);
+}
+.donut__label { display: none; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--chart-muted); }
+.legend li::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; background: var(--color); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

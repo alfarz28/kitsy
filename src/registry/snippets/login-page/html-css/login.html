@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in · Acme</title>
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <main id="main" class="login">
+      <h1>Sign in</h1>
+      <p class="muted">No account? <a href="/signup">Create one</a></p>
+
+      <div class="oauth">
+        <a href="/auth/github" class="btn-outline">GitHub</a>
+        <a href="/auth/google" class="btn-outline">Google</a>
+      </div>
+      <p class="divider"><span>or</span></p>
+
+      <form action="/login" method="post" class="form" data-login-form novalidate>
+        <div role="alert" class="alert" data-form-error hidden></div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+          <p id="email-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <div class="row">
+            <label for="password">Password</label>
+            <a href="/forgot-password" class="small">Forgot password?</a>
+          </div>
+          <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="password-error" />
+          <p id="password-error" class="field-error" hidden></p>
+        </div>
+        <label class="check"><input type="checkbox" name="remember" /> Keep me signed in</label>
+        <button type="submit" class="btn-primary">Sign in</button>
+      </form>
+    </main>
+    <script type="module" src="login.js"></script>
+  </body>
+</html>

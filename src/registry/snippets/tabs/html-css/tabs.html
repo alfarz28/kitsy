@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="tabs.css" />
+
+<div class="tabs" data-tabs>
+  <div class="tabs__list" role="tablist" aria-label="Project settings">
+    <button class="tabs__tab" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true">General</button>
+    <button class="tabs__tab" role="tab" id="tab-domains" aria-controls="panel-domains" aria-selected="false" tabindex="-1">Domains</button>
+    <button class="tabs__tab" role="tab" id="tab-env" aria-controls="panel-env" aria-selected="false" tabindex="-1">Environment</button>
+  </div>
+  <section class="tabs__panel" role="tabpanel" id="panel-general" aria-labelledby="tab-general" tabindex="0">General settings</section>
+  <section class="tabs__panel" role="tabpanel" id="panel-domains" aria-labelledby="tab-domains" tabindex="0" hidden>Domains</section>
+  <section class="tabs__panel" role="tabpanel" id="panel-env" aria-labelledby="tab-env" tabindex="0" hidden>Environment variables</section>
+</div>
+
+<!-- Pill style: add .tabs--pill to the root -->

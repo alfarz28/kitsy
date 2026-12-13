@@ -1,0 +1,163 @@
+// Screen breakdown: one map drives every mixin, the grid and the container.
+// Usage: @use 'breakpoints' as bp;  .card { @include bp.up(md) { padding: 24px; } }
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:list';
+
+$breakpoints: (
+  xs: 0,
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+  2xl: 1536px,
+) !default;
+
+$grid-columns: (xs: 4, sm: 4, md: 8, lg: 12, xl: 12, 2xl: 12) !default;
+$gutters: (xs: 16px, sm: 16px, md: 24px, lg: 24px, xl: 32px, 2xl: 32px) !default;
+$containers: (sm: 600px, md: 720px, lg: 960px, xl: 1200px, 2xl: 1400px) !default;
+
+@function bp-min($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint `#{$name}`. Expected one of: #{map.keys($breakpoints)}.';
+  }
+  $min: map.get($breakpoints, $name);
+  @if $min == 0 {
+    @return null;
+  }
+  @return $min;
+}
+
+// Upper bound = next breakpoint minus 0.02px, so up() and down() never overlap at fractional widths.
+@function bp-max($name) {
+  $names: map.keys($breakpoints);
+  $i: list.index($names, $name);
+  @if $i == null {
+    @error 'Unknown breakpoint `#{$name}`.';
+  }
+  @if $i == list.length($names) {
+    @return null;
+  }
+  @return map.get($breakpoints, list.nth($names, $i + 1)) - 0.02px;
+}
+
+// Mobile-first: styles apply from $name upward.
+@mixin up($name) {
+  $min: bp-min($name);
+  @if $min {
+    @media (min-width: $min) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+// Desktop-first: styles apply below the next breakpoint.
+@mixin down($name) {
+  $max: bp-max($name);
+  @if $max {
+    @media (max-width: $max) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+@mixin between($lower, $upper) {
+  $min: bp-min($lower);
+  $max: bp-max($upper);
+  @if $min and $max {
+    @media (min-width: $min) and (max-width: $max) {
+      @content;
+    }
+  } @else if $max {
+    @media (max-width: $max) {
+      @content;
+    }
+  } @else if $min {
+    @media (min-width: $min) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+@mixin only($name) {
+  @include between($name, $name) {
+    @content;
+  }
+}
+
+// Input capability, not screen size: hover effects only where a pointer can hover.
+@mixin hover-device {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin touch-device {
+  @media (hover: none) and (pointer: coarse) {
+    @content;
+  }
+}
+
+// Container queries: style a component by the width of its container, not the viewport.
+@mixin container-up($width, $name: null) {
+  @if $name {
+    @container #{$name} (min-width: #{$width}) {
+      @content;
+    }
+  } @else {
+    @container (min-width: #{$width}) {
+      @content;
+    }
+  }
+}
+
+// clamp() that grows linearly between two viewport widths. Sizes in rem, widths in px.
+// fluid(2rem, 3.5rem) -> clamp(2rem, 1.5rem + 2.2222vw, 3.5rem)
+@function fluid($min-size, $max-size, $min-vw: 360px, $max-vw: 1440px) {
+  $min-vw-rem: math.div($min-vw, 16px) * 1rem;
+  $max-vw-rem: math.div($max-vw, 16px) * 1rem;
+  $slope: math.div($max-size - $min-size, $max-vw-rem - $min-vw-rem);
+  $base: $min-size - $slope * $min-vw-rem;
+  $base-rounded: math.div(math.round(math.div($base, 1rem) * 10000), 10000) * 1rem;
+  @return clamp(#{$min-size}, #{$base-rounded} + #{math.div(math.round($slope * 1000000), 10000)}vw, #{$max-size});
+}
+
+@mixin container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: map.get($gutters, xs);
+  @each $name, $max in $containers {
+    @include up($name) {
+      max-width: $max;
+      padding-inline: map.get($gutters, $name);
+    }
+  }
+}
+
+// 4 / 8 / 12 column grid with gutters per tier.
+@mixin grid {
+  display: grid;
+  grid-template-columns: repeat(map.get($grid-columns, xs), minmax(0, 1fr));
+  gap: map.get($gutters, xs);
+  @each $name, $cols in $grid-columns {
+    @if $name != xs {
+      @include up($name) {
+        grid-template-columns: repeat($cols, minmax(0, 1fr));
+        gap: map.get($gutters, $name);
+      }
+    }
+  }
+}
+
+// .col-span: @include span(6, md) spans 6 columns from md upward.
+@mixin span($cols, $from: xs) {
+  @include up($from) {
+    grid-column: span $cols / span $cols;
+  }
+}

@@ -1,0 +1,18 @@
+<main id="main" class="register">
+  <h1>Create your account</h1>
+  <p class="muted">Already have one? <a href="/login">Sign in</a></p>
+  <form action="/signup" method="post" class="form" data-register-form novalidate>
+    <div role="alert" class="alert" data-form-error hidden></div>
+    <label for="name">Full name</label>
+    <input id="name" name="name" autocomplete="name" required />
+    <label for="email">Work email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required />
+    <label for="company">Company <span class="muted">(optional)</span></label>
+    <input id="company" name="company" autocomplete="organization" />
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-help" />
+    <div class="strength" data-score="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <p id="password-help" class="help" aria-live="polite">At least 8 characters.</p>
+    <button type="submit" class="btn-primary">Create account</button>
+  </form>
+</main>

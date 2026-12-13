@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Lets the browser pick matching scrollbars, form controls and canvas color before CSS loads. -->
+    <meta name="color-scheme" content="light dark" />
+    <title>Theme</title>
+    <!-- Inline and before any stylesheet: sets the class before first paint, so no flash. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var dark = stored === 'dark' || (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body>
+    <div role="radiogroup" aria-label="Theme" class="theme-switch" data-theme-switch>
+      <button type="button" role="radio" aria-checked="false" data-theme-value="light">Light</button>
+      <button type="button" role="radio" aria-checked="false" data-theme-value="dark">Dark</button>
+      <button type="button" role="radio" aria-checked="true" data-theme-value="system">System</button>
+    </div>
+    <script type="module" src="theme.js"></script>
+  </body>
+</html>

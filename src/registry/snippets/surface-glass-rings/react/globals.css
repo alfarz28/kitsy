@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --color-foreground: var(--text);
+  --color-muted-foreground: var(--text-muted);
+  --color-glass: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
+  --color-ring: var(--focus-ring-color);
+}
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #fafafa;
+  --border: #e4e4e7;
+  --text: #09090b;
+  --text-muted: #52525b;
+  --glass-bg: rgb(255 255 255 / 0.72);
+  --glass-border: rgb(9 9 11 / 0.08);
+  --focus-ring-color: #2563eb;
+}
+
+.dark {
+  --bg: #09090b;
+  --surface: #111113;
+  --surface-subtle: #141417;
+  --border: #27272a;
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --glass-bg: rgb(17 17 19 / 0.68);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --focus-ring-color: #60a5fa;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}

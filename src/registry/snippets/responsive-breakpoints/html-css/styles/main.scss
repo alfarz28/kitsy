@@ -1,0 +1,55 @@
+@use 'breakpoints' as bp;
+
+:root {
+  --text-h1: #{bp.fluid(2rem, 3.5rem)};
+  --text-body: #{bp.fluid(1rem, 1.125rem)};
+}
+
+.page {
+  @include bp.container;
+}
+
+.layout {
+  @include bp.grid;
+}
+
+.layout__main {
+  grid-column: 1 / -1;
+  @include bp.span(8, lg);
+}
+
+.layout__aside {
+  grid-column: 1 / -1;
+  @include bp.span(4, lg);
+
+  @include bp.down(md) {
+    order: -1; // aside first on phones and tablets
+  }
+}
+
+.card {
+  padding: 16px;
+
+  @include bp.up(md) {
+    padding: 24px;
+  }
+
+  @include bp.hover-device {
+    &:hover {
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+    }
+  }
+}
+
+.product-list {
+  container-type: inline-size;
+}
+
+.product {
+  display: grid;
+  gap: 12px;
+
+  @include bp.container-up(480px) {
+    grid-template-columns: 160px 1fr;
+  }
+}

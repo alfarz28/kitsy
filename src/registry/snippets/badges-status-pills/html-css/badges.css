@@ -1,0 +1,35 @@
+.badge {
+  --tone-bg: #f4f4f5; --tone-fg: #3f3f46; --tone-border: #d4d4d8; --tone-dot: #71717a; --tone-solid: #18181b;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 8px; border: 1px solid transparent; border-radius: 6px;
+  background: var(--tone-bg); color: var(--tone-fg);
+  font: 500 12px/18px Inter, system-ui, sans-serif;
+}
+.badge--info { --tone-bg: #eff6ff; --tone-fg: #1d4ed8; --tone-border: #93c5fd; --tone-dot: #3b82f6; --tone-solid: #2563eb; }
+.badge--success { --tone-bg: #ecfdf5; --tone-fg: #047857; --tone-border: #6ee7b7; --tone-dot: #10b981; --tone-solid: #059669; }
+.badge--warning { --tone-bg: #fffbeb; --tone-fg: #92400e; --tone-border: #fcd34d; --tone-dot: #f59e0b; --tone-solid: #d97706; }
+.badge--destructive { --tone-bg: #fef2f2; --tone-fg: #b91c1c; --tone-border: #fca5a5; --tone-dot: #ef4444; --tone-solid: #dc2626; }
+
+.badge--outline { background: transparent; border-color: var(--tone-border); }
+.badge--solid { background: var(--tone-solid); color: #fff; }
+.badge--sm { padding: 0 6px; font-size: 11px; line-height: 20px; }
+
+.badge__dot { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--tone-dot); }
+.badge--solid .badge__dot { background: currentColor; }
+.badge__dot--live::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit;
+  animation: badge-ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes badge-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .badge__dot--live::after { animation: none; } }
+
+.dark .badge { --tone-bg: #27272a; --tone-fg: #d4d4d8; }
+.dark .badge--info { --tone-bg: #0b1a33; --tone-fg: #93c5fd; }
+.dark .badge--success { --tone-bg: #052e22; --tone-fg: #6ee7b7; }
+.dark .badge--warning { --tone-bg: #2d1f04; --tone-fg: #fcd34d; }
+.dark .badge--destructive { --tone-bg: #2f0d0d; --tone-fg: #fca5a5; }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 4px 0 10px; border: 1px solid #e4e4e7; border-radius: 6px; font: 500 12px Inter, system-ui, sans-serif; }
+.chip__remove { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: none; color: #71717a; cursor: pointer; }
+.chip__remove:hover { background: #f4f4f5; color: #18181b; }
+.chip__remove:focus-visible { outline: 2px solid #18181b; outline-offset: 1px; }

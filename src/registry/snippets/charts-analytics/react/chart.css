@@ -1,0 +1,44 @@
+/* Chart palette. Override per theme; the component only reads these variables. */
+:root {
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #d97706;
+  --chart-4: #db2777;
+  --chart-5: #7c3aed;
+  --chart-surface: #ffffff;
+  --chart-border: #e4e4e7;
+  --chart-muted: #52525b;
+}
+
+.dark {
+  --chart-1: #60a5fa;
+  --chart-2: #2dd4bf;
+  --chart-3: #fbbf24;
+  --chart-4: #f472b6;
+  --chart-5: #a78bfa;
+  --chart-surface: #09090b;
+  --chart-border: #27272a;
+  --chart-muted: #a1a1aa;
+}
+
+.chart-card { margin: 0; padding: 1rem; border: 1px solid var(--chart-border); border-radius: 12px; background: var(--chart-surface); }
+.chart-card__title { margin-bottom: 0.75rem; font-size: 0.875rem; font-weight: 600; }
+.chart-card__plot { position: relative; border-radius: 6px; }
+.chart-card__plot:focus-visible { outline: 2px solid var(--chart-1); outline-offset: 2px; }
+.chart-card__plot svg { display: block; max-width: 100%; touch-action: pan-y; }
+.chart-card__grid { stroke: var(--chart-border); stroke-dasharray: 3 4; }
+.chart-card__tick { fill: var(--chart-muted); font-size: 10.5px; }
+.chart-card__tooltip {
+  position: absolute; top: 8px; transform: translateX(-50%); display: grid; gap: 2px; min-width: 140px;
+  padding: 6px 10px; border: 1px solid var(--chart-border); border-radius: 6px; background: var(--chart-surface);
+  font-size: 12px; pointer-events: none; box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+}
+.chart-card__tooltip span { display: flex; align-items: center; gap: 6px; color: var(--chart-muted); }
+.chart-card__tooltip b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.chart-card i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+.chart-card__legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--chart-muted); }
+.chart-card__sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chart-card rect { transition: y 300ms ease, height 300ms ease; }
+}
